@@ -1,0 +1,158 @@
+{
+  "notice": "All people, companies, addresses and findings in this file are fictional. No live research was performed.",
+  "companies": {
+    "acorn.example": {
+      "source": {
+        "id": "home",
+        "url": "https://acorn.example/",
+        "text": "Acorn Forecast develops demand forecasting for independent retailers. We have a Boston office with a hybrid team. For career enquiries email careers@acorn.example."
+      },
+      "research": {
+        "company_name": "Acorn Forecast",
+        "fact": {
+          "source_id": "home",
+          "quote": "demand forecasting for independent retailers"
+        },
+        "contact": {
+          "name": "",
+          "email": "careers@acorn.example",
+          "source_id": "home",
+          "quote": "For career enquiries email careers@acorn.example."
+        },
+        "checks": [
+          {
+            "id": "field",
+            "status": "pass",
+            "source_id": "home",
+            "quote": "demand forecasting for independent retailers",
+            "reason": "The product description establishes the field."
+          },
+          {
+            "id": "office",
+            "status": "pass",
+            "source_id": "home",
+            "quote": "Boston office with a hybrid team",
+            "reason": "The Boston worksite is explicit."
+          },
+          {
+            "id": "enquiries",
+            "status": "pass",
+            "source_id": "home",
+            "quote": "For career enquiries email careers@acorn.example.",
+            "reason": "The source invites career enquiries."
+          }
+        ]
+      }
+    },
+    "kite.example": {
+      "source": {
+        "id": "home",
+        "url": "https://kite.example/",
+        "text": "Kite Studio develops brand illustration for local shops. We have a Boston office with a hybrid team. For career enquiries email careers@kite.example."
+      },
+      "research": {
+        "company_name": "Kite Studio",
+        "fact": {
+          "source_id": "home",
+          "quote": "brand illustration for local shops"
+        },
+        "contact": {
+          "name": "",
+          "email": "careers@kite.example",
+          "source_id": "home",
+          "quote": "For career enquiries email careers@kite.example."
+        },
+        "checks": [
+          {
+            "id": "field",
+            "status": "fail",
+            "source_id": "home",
+            "quote": "brand illustration for local shops",
+            "reason": "The product description establishes the field."
+          },
+          {
+            "id": "office",
+            "status": "pass",
+            "source_id": "home",
+            "quote": "Boston office with a hybrid team",
+            "reason": "The Boston worksite is explicit."
+          },
+          {
+            "id": "enquiries",
+            "status": "pass",
+            "source_id": "home",
+            "quote": "For career enquiries email careers@kite.example.",
+            "reason": "The source invites career enquiries."
+          }
+        ]
+      }
+    },
+    "moss.example": {
+      "source": {
+        "id": "home",
+        "url": "https://moss.example/",
+        "text": "Moss Analytics develops demand forecasting for independent retailers. We have a Our team works across several regions.. For career enquiries email careers@moss.example."
+      },
+      "research": {
+        "company_name": "Moss Analytics",
+        "fact": {
+          "source_id": "home",
+          "quote": "demand forecasting for independent retailers"
+        },
+        "contact": {
+          "name": "",
+          "email": "careers@moss.example",
+          "source_id": "home",
+          "quote": "For career enquiries email careers@moss.example."
+        },
+        "checks": [
+          {
+            "id": "field",
+            "status": "pass",
+            "source_id": "home",
+            "quote": "demand forecasting for independent retailers",
+            "reason": "The product description establishes the field."
+          },
+          {
+            "id": "office",
+            "status": "unknown",
+            "source_id": "",
+            "quote": "",
+            "reason": "A Boston worksite is not established."
+          },
+          {
+            "id": "enquiries",
+            "status": "pass",
+            "source_id": "home",
+            "quote": "For career enquiries email careers@moss.example.",
+            "reason": "The source invites career enquiries."
+          }
+        ]
+      }
+    },
+    "stone.example": {
+      "source": {
+        "id": "home",
+        "url": "https://stone.example/",
+        "text": "Stone Data develops retail analytics. Please use our contact form."
+      }
+    }
+  },
+  "candidates": [
+    {
+      "domain": "acorn.example"
+    },
+    {
+      "domain": "kite.example"
+    },
+    {
+      "domain": "moss.example"
+    },
+    {
+      "domain": "stone.example"
+    },
+    {
+      "domain": "www.acorn.example"
+    }
+  ]
+}

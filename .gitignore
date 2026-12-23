@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+# Local sources for the workflow diagram images.
+/docs/diagrams/*.tex
+# Standalone private companions supplied separately from the repository.
+live_test.py
+live-test.config.json
+ScoutReachFlow_Quickstart.*
+.coverage
+htmlcov/
+.pytest_cache/
+*.sqlite*
+campaign/
+demo-run/
+reports/
+private/
+attachments/
+*.eml
+*.log

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "name": "Casey Patel",
+    "email": "casey@example.org",
+    "background": "I run a small research studio that evaluates energy forecasting tools.",
+    "offer": "Our team can contribute reproducible evaluation datasets and independent model comparisons.",
+    "goal": "research collaboration",
+    "availability": "We are seeking a remote pilot collaboration during 2027.",
+    "authorization_statement": "",
+    "signature": "Casey Patel\nResearch Studio\nhttps://example.org/studio"
+  },
+  "discovery": {
+    "provider": "yc",
+    "max_pages_per_query": 2,
+    "status": "Active",
+    "locations": [],
+    "max_team_size": 200,
+    "hiring_only": false
+  },
+  "target": {
+    "queries": [
+      "energy forecasting",
+      "grid analytics"
+    ],
+    "criteria": [
+      {
+        "id": "field",
+        "description": "The company develops energy forecasting or grid analytics software."
+      },
+      {
+        "id": "collaboration",
+        "description": "A first-party source explicitly invites research partnerships or pilot collaborations."
+      }
+    ],
+    "exclude_domains": [],
+    "discovery_skip_domains": [
+      "linkedin.com",
+      "crunchbase.com",
+      "wellfound.com",
+      "ycombinator.com",
+      "indeed.com",
+      "glassdoor.com",
+      "lever.co",
+      "greenhouse.io",
+      "ashbyhq.com",
+      "github.com",
+      "wikipedia.org"
+    ]
+  },
+  "message": {
+    "subject": "{goal} at {company}",
+    "ask": "Would you be open to a short conversation about a small joint evaluation project?",
+    "fallback_greeting": "Hello,",
+    "opt_out": "If this is not relevant, let me know and I will not follow up."
+  },
+  "research": {
+    "review_mode": "independent",
+    "max_companies_per_run": 5,
+    "max_queries_per_run": 2,
+    "max_pages_per_company": 3,
+    "max_page_chars": 3500,
+    "max_model_calls": 10,
+    "max_run_tokens": 80000,
+    "max_output_tokens": 1800,
+    "io_workers": 3,
+    "page_cache_hours": 24,
+    "model_cache_hours": 168,
+    "max_source_age_hours": 72,
+    "recheck_days": 14
+  },
+  "delivery": {
+    "enabled": false,
+    "mode": "manual",
+    "daily_send_limit": 10,
+    "daily_new_company_limit": 5,
+    "timezone": "Europe/London",
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "send_hours": [
+      9,
+      17
+    ],
+    "followup_after_days": 7,
+    "require_inbox_sync": true,
+    "inbox_max_age_minutes": 15,
+    "auto_ack_human_rejections": false,
+    "ack_effective_after": null,
+    "attachments": []
+  }
+}

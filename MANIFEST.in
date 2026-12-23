@@ -1,0 +1,9 @@
+include README.md CHANGELOG.md RELEASE_NOTES.md VALIDATION.md
+include CONTRIBUTING.md SECURITY.md LICENSE .env.example
+recursive-include docs *.md *.jpg
+recursive-exclude docs/diagrams *.tex
+recursive-include examples *.json *.csv *.example
+recursive-include tests *.py
+global-exclude live_test.py live-test.config.json ScoutReachFlow_Quickstart.*
+prune attachments
+global-exclude */attachments/*

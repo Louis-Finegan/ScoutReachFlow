@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "name": "Alex Morgan",
+    "email": "alex@example.net",
+    "background": "I am a recent statistics graduate with Python and forecasting project experience.",
+    "offer": "My projects involved cleaning retail data and evaluating demand forecasts, and I would like to develop those skills in a supervised role.",
+    "goal": "data analyst opportunities",
+    "availability": "I am available from March 2027 for paid onsite or hybrid work.",
+    "authorization_statement": "",
+    "signature": "Alex Morgan\nPortfolio: https://example.net/alex"
+  },
+  "discovery": {
+    "provider": "yc",
+    "max_pages_per_query": 2,
+    "status": "Active",
+    "locations": [
+      "Boston"
+    ],
+    "max_team_size": 200,
+    "hiring_only": false
+  },
+  "target": {
+    "queries": [
+      "forecasting",
+      "demand planning"
+    ],
+    "criteria": [
+      {
+        "id": "field",
+        "description": "The company develops forecasting, analytics or data products relevant to this profile."
+      },
+      {
+        "id": "office",
+        "description": "A company source explicitly identifies a Boston office with an onsite or hybrid team."
+      },
+      {
+        "id": "enquiries",
+        "description": "A company source invites career enquiries, including speculative enquiries."
+      }
+    ],
+    "exclude_domains": [],
+    "discovery_skip_domains": [
+      "linkedin.com",
+      "crunchbase.com",
+      "wellfound.com",
+      "ycombinator.com",
+      "indeed.com",
+      "glassdoor.com",
+      "lever.co",
+      "greenhouse.io",
+      "ashbyhq.com",
+      "github.com",
+      "wikipedia.org"
+    ]
+  },
+  "message": {
+    "subject": "{goal} at {company}",
+    "ask": "Would you be open to a short conversation about paid analyst opportunities or graduate training on your team?",
+    "fallback_greeting": "Hello,",
+    "opt_out": "If this is not relevant, let me know and I will not follow up."
+  },
+  "research": {
+    "review_mode": "independent",
+    "max_companies_per_run": 5,
+    "max_queries_per_run": 2,
+    "max_pages_per_company": 3,
+    "max_page_chars": 3500,
+    "max_model_calls": 10,
+    "max_run_tokens": 80000,
+    "max_output_tokens": 1800,
+    "io_workers": 3,
+    "page_cache_hours": 24,
+    "model_cache_hours": 168,
+    "max_source_age_hours": 72,
+    "recheck_days": 14
+  },
+  "delivery": {
+    "enabled": false,
+    "mode": "manual",
+    "daily_send_limit": 10,
+    "daily_new_company_limit": 5,
+    "timezone": "America/New_York",
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "send_hours": [
+      9,
+      17
+    ],
+    "followup_after_days": 7,
+    "require_inbox_sync": true,
+    "inbox_max_age_minutes": 15,
+    "auto_ack_human_rejections": false,
+    "ack_effective_after": null,
+    "attachments": []
+  }
+}

@@ -1,0 +1,29 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package
+        run: python -m pip install .
+      - name: Run behavioral and offline end-to-end tests
+        run: python -m unittest discover -s tests -v
+      - name: Check release command
+        run: |
+          scoutreachflow --version
+          python -m scoutreachflow --version
+      - name: Run offline demo
+        run: scoutreachflow demo --directory demo-run
+      - name: Check repeat run
+        run: scoutreachflow demo --directory demo-run

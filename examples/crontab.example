@@ -1,0 +1,5 @@
+# Run on one machine with persistent storage. Load secrets through your scheduler.
+# This time is in the scheduler's timezone, not necessarily delivery.timezone.
+# Adjust the time so that it falls inside your configured sending window.
+# The engine itself checks the IANA timezone, weekdays, limits and approvals.
+0 10 * * 1-5 /absolute/path/.venv/bin/scoutreachflow --config /private/campaign/config.json --state /private/campaign/state.sqlite3 cycle --live >> /private/campaign/cycle.log 2>&1
