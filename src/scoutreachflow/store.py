@@ -16,6 +16,13 @@ class Store:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, timeout=15, isolation_level=None)
+        try:
+            self._initialize(config)
+        except BaseException:
+            self.db.close()
+            raise
+
+    def _initialize(self, config: dict):
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA foreign_keys=ON")
