@@ -16,4 +16,4 @@ Model usage includes total input and output tokens; cached reads and writes are 
 
 For library use, load config with `core.load_config(path)`, lock the campaign with `coordinator_lock` as the CLI does, and call `Store.approve(id, digest, config=config)` for attachment-aware approval. Keep SQLite writes in the coordinator and retrieval workers read-only.
 
-Possible extensions include OAuth mail login, additional discovery services, company alias matching and a user interface. These are not included in version 1.0.0.
+Possible extensions include OAuth mail login, additional discovery services, company alias matching and a user interface. These are not included in version 1.0.1.

@@ -69,6 +69,6 @@ Review the results and email previews in `campaign/reports/`. Research does not 
 
 ## Release
 
-Version 1.0.0. See the [release notes](RELEASE_NOTES.md) and [validation report](VALIDATION.md) for what is included and what has been tested. Live model and mail connections require separate validation.
+Version 1.0.1. See the [release notes](RELEASE_NOTES.md) and [validation report](VALIDATION.md) for what is included and what has been tested. Live model and mail connections require separate validation.
 
 [MIT License](LICENSE)

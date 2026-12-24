@@ -1,24 +1,21 @@
-# ScoutReachFlow v1.0.0
+# ScoutReachFlow v1.0.1
 
-The first public release of ScoutReachFlow introduces a configurable Python workflow for startup research and personal outreach.
+A patch release addressing Windows compatibility issues found in the initial release.
 
-## Highlights
+## Fixes
 
-- **Company discovery:** Y Combinator, optional Brave Search and supplied company lists.
-- **Research and review:** Two AI roles assess company evidence against user-defined criteria using OpenAI or Claude.
-- **Drafting:** Personalised email previews with optional local document attachments.
-- **Delivery:** Manual approval, optional bounded automation, contact history and reply handling.
-- **Local control:** Campaign configuration, database and reports remain on your device.
+- Close SQLite connections when campaign store initialization fails, including configuration mismatch errors.
+- Read UTF-8 reports explicitly in attachment tests to avoid Windows code-page errors.
+
+No new features or configuration changes are required.
 
 ## Getting started
 
-Follow the [README](README.md) to run the offline demo, then the [setup guide](docs/setup.md) to configure a real campaign.
+Follow the [README](README.md) and [setup guide](docs/setup.md).
 
 ## Validation
 
-The offline suite covers both model adapters, discovery, draft approval, attachments, delivery and reply handling using simulated external services. See [validation](VALIDATION.md) for the observed results.
-
-Native Windows and macOS CI and live model/mail integration checks are not yet verified. No live delivery or performance claims are made.
+See [validation](VALIDATION.md) for verified results and [PR #1](https://github.com/Louis-Finegan/ScoutReachFlow/pull/1) for the latest cross-platform CI status. Live model and mail integrations require separate validation.
 
 ## Known limitations
 

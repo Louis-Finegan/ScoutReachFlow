@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+### Fixed
+
+- Close SQLite connections if campaign store initialization fails, preventing locked database files on Windows.
+- Read generated reports explicitly as UTF-8 in attachment tests for cross-platform compatibility.
+
 ## 1.0.0
 
 Initial public release of ScoutReachFlow.
