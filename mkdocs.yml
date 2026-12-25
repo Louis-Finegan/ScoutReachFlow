@@ -6,7 +6,7 @@ theme:
   font: false
   palette:
     primary: indigo
-    accent: teal
+    accent: amber
   features:
     - navigation.sections
     - navigation.top
