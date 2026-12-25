@@ -44,3 +44,4 @@ validation:
   links:
     not_found: warn
     anchors: warn
+copyright: 'Created by Louis Finegan<br><a href="https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/LICENSE">MIT Licence</a><br><a href="https://github.com/Louis-Finegan/ScoutReachFlow">GitHub</a>'

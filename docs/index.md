@@ -2,7 +2,7 @@
 
 ![](assets/srf-wordmark.svg){ .srf-wordmark }
 
-<span class="srf-version">Documentation · v1.0.1</span>
+<span class="srf-version">Documentation v1.0.1</span>
 
 ScoutReachFlow is a workflow for opportunity scouting, company research and outreach.
 
@@ -20,6 +20,6 @@ ScoutReachFlow combines company research with independent evidence review. It he
 
 The Python coordinator manages discovery, contact history, limits, draft approval and state. Two AI roles assess company evidence independently.
 
-Python 3.11+ · MIT licensed · [Source code](https://github.com/Louis-Finegan/ScoutReachFlow)
+Requires Python 3.11 or later.
 
 The offline demo makes no model calls and sends no email. See [release notes and validation](releases.md) for known limitations and the scope of testing.
