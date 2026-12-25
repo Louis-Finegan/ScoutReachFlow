@@ -1,5 +1,5 @@
 site_name: ScoutReachFlow
-site_description: Documentation for the ScoutReachFlow Python outreach workflow.
+site_description: ScoutReachFlow is a local Python workflow for scouting opportunities and conducting outreach.
 site_url: https://louis-finegan.github.io/ScoutReachFlow/
 theme:
   name: material

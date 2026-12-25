@@ -2,7 +2,7 @@
 
 <span class="srf-version">Documentation · v1.0.1</span>
 
-A local Python workflow for scouting opportunities and conducting outreach.
+ScoutReachFlow is a local Python workflow for scouting opportunities and conducting outreach.
 
 ScoutReachFlow combines company research with independent evidence review. It helps users prepare personalised emails, manage contact history and review drafts before sending.
 
