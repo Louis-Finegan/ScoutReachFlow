@@ -20,36 +20,6 @@ ScoutReachFlow combines company research with independent evidence review. It he
 
 The Python coordinator manages discovery, contact history, limits, draft approval and state. Two AI roles assess company evidence independently.
 
-## Explore the documentation
-
-<div class="grid cards" markdown>
-
-- **[Getting started](setup.md)**
-
-    Install the package and try the offline demo using fictional companies.
-
-- **[Configuration](configuration.md)**
-
-    Set your profile, research criteria, limits and discovery sources.
-
-- **[Email and attachments](delivery.md)**
-
-    Review drafts, attachments and delivery controls.
-
-- **[Architecture](architecture.md)**
-
-    Understand the coordinator, roles and campaign state.
-
-- **[Extending](extending.md)**
-
-    Explore adapter interfaces and integration points.
-
-- **[Testing and security](testing.md)**
-
-    Run offline tests and read the [security guidance](security.md).
-
-</div>
-
 Python 3.11+ · MIT licensed · [Source code](https://github.com/Louis-Finegan/ScoutReachFlow)
 
 The offline demo makes no model calls and sends no email. See [release notes and validation](releases.md) for known limitations and the scope of testing.
