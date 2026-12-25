@@ -16,7 +16,7 @@ Models do not read or receive your documents. Preview files contain the actual a
 
 ## Mail accounts
 
-Set the SMTP and IMAP variables in [the environment example](../.env.example) using an account that permits authenticated SMTP/IMAP. Use the same mailbox as `profile.email`. Some providers require an app password. OAuth-only accounts require an adapter extension.
+Set the SMTP and IMAP variables in [the environment example](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/.env.example) using an account that permits authenticated SMTP/IMAP. Use the same mailbox as `profile.email`. Some providers require an app password. OAuth-only accounts require an adapter extension.
 
 Before sending, import your prior contacts, applications, opt-outs and outstanding drafts:
 
@@ -25,7 +25,7 @@ scoutreachflow history-import path/to/history.csv
 scoutreachflow history-confirm --note 'Checked prior contacts, applications and drafts.'
 ```
 
-See [history.csv](../examples/history.csv). If genuinely starting from scratch, record that fact. For a replacement campaign, first export using `history-export`. The ledger cannot infer history outside the campaign or company aliases across domains.
+See [history.csv](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/examples/history.csv). If genuinely starting from scratch, record that fact. For a replacement campaign, first export using `history-export`. The ledger cannot infer history outside the campaign or company aliases across domains.
 
 ## Review and send
 
@@ -82,7 +82,7 @@ A confirmed rejection queues one brief acknowledgement; it follows normal approv
 
 ## Scheduling and recovery
 
-Use a persistent local machine or volume and one state database per campaign. `cycle` combines research, follow-up preparation and export; `cycle --live` also syncs and dispatches. See [cron example](../examples/crontab.example). There is no built-in scheduler.
+Use a persistent local machine or volume and one state database per campaign. `cycle` combines research, follow-up preparation and export; `cycle --live` also syncs and dispatches. See [cron example](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/examples/crontab.example). There is no built-in scheduler.
 
 Uncertain or interrupted sends consume allowance and are not retried automatically. Check provider records before resolving:
 

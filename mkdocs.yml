@@ -1,0 +1,44 @@
+site_name: ScoutReachFlow
+site_description: Documentation for the ScoutReachFlow Python outreach workflow.
+site_url: https://louis-finegan.github.io/ScoutReachFlow/
+theme:
+  name: material
+  font: false
+  palette:
+    primary: indigo
+    accent: teal
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+extra_css:
+  - stylesheets/srf.css
+nav:
+  - Home: index.md
+  - Getting started: setup.md
+  - Configuration: configuration.md
+  - Email and attachments: delivery.md
+  - Architecture: architecture.md
+  - Extending: extending.md
+  - Testing: testing.md
+  - Security: security.md
+  - Release notes: releases.md
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn

@@ -1,0 +1,24 @@
+:root {
+  --md-primary-fg-color: #244c87;
+  --md-primary-fg-color--dark: #163151;
+  --md-primary-fg-color--light: #416daa;
+  --md-accent-fg-color: #007f79;
+}
+
+.srf-version {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border: 1px solid #d5dfe9;
+  border-radius: .25rem;
+  color: #244c87;
+  background: #f0f5fb;
+  font-size: .7rem;
+  font-weight: 700;
+}
+.md-typeset .md-button {
+  margin-bottom: .35rem;
+}
+.md-typeset img {
+  max-width: 100%;
+  height: auto;
+}

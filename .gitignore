@@ -24,3 +24,6 @@ private/
 attachments/
 *.eml
 *.log
+
+# Local documentation build output
+/site/
