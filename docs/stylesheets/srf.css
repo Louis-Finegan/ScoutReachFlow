@@ -57,3 +57,30 @@
   max-width: 100%;
   height: auto;
 }
+
+/* Keep the full logotype responsive and expose the page heading to assistive technology. */
+.md-typeset .srf-wordmark {
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  margin: 0 0 .75rem;
+}
+.md-typeset .srf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The blue compass needs a light surface against the blue navigation. */
+.md-header__button.md-logo img,
+.md-nav__button.md-logo img {
+  background: #fff;
+  border-radius: .2rem;
+  padding: .08rem;
+}

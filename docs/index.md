@@ -1,4 +1,6 @@
-# ScoutReachFlow
+# ScoutReachFlow { .srf-visually-hidden }
+
+![](assets/srf-wordmark.svg){ .srf-wordmark }
 
 <span class="srf-version">Documentation · v1.0.1</span>
 

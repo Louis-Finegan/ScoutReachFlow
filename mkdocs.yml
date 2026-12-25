@@ -4,6 +4,8 @@ site_url: https://louis-finegan.github.io/ScoutReachFlow/
 theme:
   name: material
   font: false
+  logo: assets/srf-logo.svg
+  favicon: assets/srf-logo.svg
   palette:
     primary: indigo
     accent: amber
