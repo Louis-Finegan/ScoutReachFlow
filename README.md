@@ -1,12 +1,16 @@
-<img src="docs/assets/srf-logo.svg" alt="ScoutReachFlow logo" width="100" align="right" />
+<p align="center">
+  <img src="docs/assets/srf-logo.svg" alt="ScoutReachFlow logo" width="130" />
+</p>
 
-# ScoutReachFlow
+<h1 align="center">ScoutReachFlow</h1>
 
-[![Release](https://img.shields.io/github/v/release/Louis-Finegan/ScoutReachFlow?label=release)](https://github.com/Louis-Finegan/ScoutReachFlow/releases/latest)
-[![Tests](https://github.com/Louis-Finegan/ScoutReachFlow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Louis-Finegan/ScoutReachFlow/actions/workflows/ci.yml)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-get%20started-blue.svg)](docs/setup.md)
+<p align="center">
+  <a href="https://github.com/Louis-Finegan/ScoutReachFlow/releases/latest"><img src="https://img.shields.io/github/v/release/Louis-Finegan/ScoutReachFlow?label=release" alt="Latest release" /></a>
+  <a href="https://github.com/Louis-Finegan/ScoutReachFlow/actions/workflows/ci.yml"><img src="https://github.com/Louis-Finegan/ScoutReachFlow/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests" /></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg" alt="Python 3.11+" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-gold.svg" alt="MIT License" /></a>
+  <a href="docs/setup.md"><img src="https://img.shields.io/badge/docs-get%20started-blue.svg" alt="Documentation" /></a>
+</p>
 
 ScoutReachFlow is an open-source workflow for opportunity scouting, company research and outreach.
 
