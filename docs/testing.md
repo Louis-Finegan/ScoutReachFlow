@@ -2,7 +2,7 @@
 
 No model keys or mailbox credentials are required for offline tests. Tests use fictional data and simulated external services.
 
-Install as described in the [README](../README.md).
+Install as described in the [README](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/README.md).
 
 **macOS / Linux**
 
@@ -20,7 +20,7 @@ Install as described in the [README](../README.md).
 
 The focused suite exercises the CLI with both model adapters, including draft approval, attachment refresh, captured mail delivery, replies, opt-outs and uncertain-send recovery. An OS-specific symlink test can skip if symlinks are unavailable.
 
-CI runs Python 3.11, 3.12 and 3.13 on Linux, Windows and macOS. See [validation](../VALIDATION.md) for observed results.
+CI runs Python 3.11, 3.12 and 3.13 on Linux, Windows and macOS. See [validation](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/VALIDATION.md) for observed results.
 
 ## Live checks
 

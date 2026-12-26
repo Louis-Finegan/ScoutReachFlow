@@ -1,0 +1,47 @@
+site_name: ScoutReachFlow
+site_description: ScoutReachFlow is a workflow for opportunity scouting, company research and outreach.
+site_url: https://louis-finegan.github.io/ScoutReachFlow/
+theme:
+  name: material
+  font: false
+  logo: assets/srf-logo.svg
+  favicon: assets/srf-logo.svg
+  palette:
+    primary: indigo
+    accent: amber
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+extra_css:
+  - stylesheets/srf.css
+nav:
+  - Home: index.md
+  - Getting started: setup.md
+  - Configuration: configuration.md
+  - Email and attachments: delivery.md
+  - Architecture: architecture.md
+  - Extending: extending.md
+  - Testing: testing.md
+  - Security: security.md
+  - Release notes: releases.md
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+copyright: 'Created by Louis Finegan<br><a href="https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/LICENSE">MIT Licence</a><br><a href="https://github.com/Louis-Finegan/ScoutReachFlow">GitHub</a>'
