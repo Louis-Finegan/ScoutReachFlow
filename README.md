@@ -2,9 +2,11 @@
 
 # ScoutReachFlow
 
+[![Release](https://img.shields.io/github/v/release/Louis-Finegan/ScoutReachFlow?label=release)](https://github.com/Louis-Finegan/ScoutReachFlow/releases/latest)
 [![Tests](https://github.com/Louis-Finegan/ScoutReachFlow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Louis-Finegan/ScoutReachFlow/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-get%20started-blue.svg)](docs/setup.md)
 
 ScoutReachFlow is an open-source workflow for opportunity scouting, company research and outreach.
 
