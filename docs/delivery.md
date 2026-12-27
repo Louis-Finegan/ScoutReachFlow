@@ -25,7 +25,7 @@ scoutreachflow history-import path/to/history.csv
 scoutreachflow history-confirm --note 'Checked prior contacts, applications and drafts.'
 ```
 
-See [history.csv](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/examples/history.csv). If genuinely starting from scratch, record that fact. For a replacement campaign, first export using `history-export`. The ledger cannot infer history outside the campaign or company aliases across domains.
+See [history.csv](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/examples/history.csv). If genuinely starting from scratch, record that fact. For a replacement campaign, first export using `history-export`. The ledger cannot infer history outside the campaign or company aliases across domains. Preserve the existing ledger and import previous contact and suppression history when upgrading or creating a separate campaign. Version 1.0.2 requires refreshed source evidence and new approval for unsent drafts prepared under the older retrieval policy.
 
 ## Review and send
 

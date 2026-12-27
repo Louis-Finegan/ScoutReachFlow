@@ -45,7 +45,7 @@ class Scenario:
 
     def install(self, stack):
         stack.enter_context(patch.dict(os.environ, {
-            "LLM_PROVIDER": self.provider, "OPENAI_API_KEY": "offline-placeholder",
+            "BRAVE_SEARCH_API_KEY": "offline-placeholder", "LLM_PROVIDER": self.provider, "OPENAI_API_KEY": "offline-placeholder",
             "OPENAI_MODEL": "offline-model", "ANTHROPIC_API_KEY": "offline-placeholder",
             "ANTHROPIC_MODEL": "offline-model", "IMAP_HOST": "imap.offline.invalid",
             "IMAP_USERNAME": "alex@example.net", "IMAP_PASSWORD": "offline-placeholder",
@@ -64,7 +64,6 @@ class Scenario:
         stack.enter_context(patch("scoutreachflow.mail.imaplib.IMAP4_SSL", side_effect=self.imap))
         self.cli("init", "--directory", str(self.config_path.parent))
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
-        config["discovery"]["max_pages_per_query"] = 1
         config["delivery"].update(enabled=True, mode="manual", weekdays=list(range(7)),
             send_hours=[0, 24], timezone="UTC", require_inbox_sync=True,
             followup_after_days=1, ack_effective_after="2020-01-01T00:00:00Z")
@@ -91,11 +90,10 @@ class Scenario:
         return self.cli("approve", row["id"], "--digest", row["content_hash"])
 
     def directory(self, url, **kwargs):
-        self.case.assertTrue(url.startswith("https://api.ycombinator.com/v0.1/companies?"))
+        self.case.assertTrue(url.startswith("https://api.search.brave.com/res/v1/web/search?"))
         self.directory_calls.append(url)
-        row = {"name": "Acorn Forecast", "slug": "acorn-forecast", "website": "https://acorn.example/",
-               "status": "Active", "teamSize": 12, "locations": ["Boston"], "regions": [], "badges": []}
-        return {"companies": [row, copy.deepcopy(row)], "page": 1, "totalPages": 1, "nextPage": None}
+        row = {"title": "Acorn Forecast", "url": "https://acorn.example/"}
+        return {"web": {"results": [row, copy.deepcopy(row)]}}
 
     def collect(self, fetcher, max_pages, max_chars):
         self.case.assertEqual(fetcher.host, "acorn.example")

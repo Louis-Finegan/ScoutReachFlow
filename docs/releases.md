@@ -4,7 +4,7 @@ See [published releases](https://github.com/Louis-Finegan/ScoutReachFlow/release
 
 ## Validation
 
-The offline suite passed locally on Linux. On the v1.0.1 pull request, Linux and Windows checks passed for Python 3.11–3.13; macOS 3.11 passed. The other macOS jobs were cancelled and remain unverified. Live model and mail integrations require separate validation. See the [validation report](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/VALIDATION.md) and [PR #1](https://github.com/Louis-Finegan/ScoutReachFlow/pull/1).
+For v1.0.2, 129 offline tests passed locally on Linux with Python 3.12 and 3.13. The installed demo and strict documentation build passed; cross-platform CI is pending. On the v1.0.1 pull request, Linux and Windows checks passed for Python 3.11–3.13; macOS 3.11 passed. The other macOS jobs were cancelled and remain unverified. Live model and mail integrations require separate validation. See the [validation report](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/VALIDATION.md) and [PR #1](https://github.com/Louis-Finegan/ScoutReachFlow/pull/1).
 
 ## Changelog
 

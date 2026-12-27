@@ -36,6 +36,7 @@ nav:
   - Extending: extending.md
   - Testing: testing.md
   - Security: security.md
+  - Privacy: privacy.md
   - Release notes: releases.md
 validation:
   nav:

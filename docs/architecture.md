@@ -16,7 +16,7 @@ ScoutReachFlow uses one deterministic coordinator and two AI roles.
 
 The coordinator builds a bounded company list and checks contact history before retrieving pages. Retrieval workers return page text, timestamps and content fingerprints; they do not write campaign state.
 
-Each model assessment includes a published contact, a short product quotation and pass/fail/unknown results with evidence. A valid source quotation is not proof of correct interpretation. Missing evidence holds the candidate. A cited failure excludes it.
+Each model assessment includes a published contact, a short product quotation and pass/fail/unknown results with evidence. The address must match a complete email address in the retrieved company source, not a partial string or a guessed address. A valid source quotation is not proof of correct interpretation. Missing evidence holds the candidate. A cited failure excludes it.
 
 The independent reviewer sees the original source packet, not the researcher's conclusion. Disagreement or unknowns hold the candidate. Manual review mode skips the second model call and requires human approval. The deterministic writer assembles the approved profile claims and source-backed product description.
 
@@ -33,7 +33,7 @@ The independent reviewer sees the original source packet, not the researcher's c
 | `suppressions` | Blocked domains and addresses |
 | `audit` | Decisions, usage and delivery events |
 
-SQLite transactions and a process lock serialize local coordinators. Network calls are outside transactions. One initial message per company domain is enforced within the campaign.
+SQLite transactions and a process lock serialize local coordinators. Network calls are outside transactions. One initial message per company domain is enforced within the campaign. Expired cache entries can be cleared separately without removing contact history or suppressions; see [privacy](privacy.md).
 
 ## Delivery states
 

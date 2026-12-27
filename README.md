@@ -77,12 +77,14 @@ scoutreachflow init --directory campaign
 
 Edit `campaign/config.json` with your own profile, target locations and research criteria. Follow the [setup guide](docs/setup.md) to configure your chosen model provider and discovery method.
 
-Use the supported Brave Search API or verified manual company seeds. The legacy Y Combinator discovery adapter relies on an undocumented endpoint and should not be used without explicit authorisation.
+Use the supported Brave Search API or verified manual company seeds. The legacy Y Combinator adapter was removed in v1.0.2. See [configuration and migration](docs/configuration.md#discovery) when upgrading an existing campaign.
 
 ```bash
-scoutreachflow run
+scoutreachflow run  # requires a Brave Search API key
 scoutreachflow export
 ```
+
+For manually sourced companies, use `scoutreachflow run --seeds path/to/companies.json` instead.
 
 Open `campaign/reports/` to review the research results and email previews. Sending is disabled by default; configure and approve delivery separately using the [email guide](docs/delivery.md).
 
@@ -101,6 +103,7 @@ ScoutReachFlow is free and open source. Live model and search APIs may incur cha
 | [Extending the tool](docs/extending.md) | Provider adapters and integration points |
 | [Testing](docs/testing.md) | Offline and live validation |
 | [Security](SECURITY.md) | Credentials, data and safe delivery |
+| [Privacy](PRIVACY.md) | Local state, provider requests and data retention |
 
 ## Contributing
 

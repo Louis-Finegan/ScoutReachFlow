@@ -26,7 +26,7 @@ The demo uses fictional companies, makes no model calls and sends no email. Revi
 ## Create a campaign
 
 !!! warning "Before running research"
-    Review the [discovery provider notice](configuration.md#discovery). Switch legacy YC configuration to Brave Search or use verified manual seeds; keep delivery disabled.
+    Review [discovery and migration](configuration.md#discovery). Use Brave Search or verified manual seeds; keep delivery disabled.
 
 ```bash
 scoutreachflow init --directory campaign
@@ -53,6 +53,7 @@ Choose an available API model that supports structured JSON output.
 export LLM_PROVIDER=openai
 export OPENAI_API_KEY='your-api-key'
 export OPENAI_MODEL='your-model-id'
+export BRAVE_SEARCH_API_KEY='your-search-api-key'
 scoutreachflow run
 ```
 
@@ -62,10 +63,11 @@ scoutreachflow run
 $env:LLM_PROVIDER = 'openai'
 $env:OPENAI_API_KEY = 'your-api-key'
 $env:OPENAI_MODEL = 'your-model-id'
+$env:BRAVE_SEARCH_API_KEY = 'your-search-api-key'
 .\.venv\Scripts\python.exe -m scoutreachflow run
 ```
 
-Replace the key and model variables with the corresponding Anthropic variables if using Claude. The same selected model serves both AI roles. API billing is separate from ChatGPT and Claude subscriptions. YC discovery does not need a search key; Brave requires `BRAVE_SEARCH_API_KEY`.
+Replace the key and model variables with the corresponding Anthropic variables if using Claude. The same selected model serves both AI roles. API billing is separate from ChatGPT and Claude subscriptions. Brave Search requires `BRAVE_SEARCH_API_KEY`; set it before running web discovery. Alternatively use `scoutreachflow run --seeds path/to/companies.json` with verified company seeds, which bypasses search.
 
 ## Review a research run
 

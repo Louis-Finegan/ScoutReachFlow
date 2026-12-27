@@ -18,8 +18,8 @@ All criteria are mandatory. A company can be suitable for an enquiry without adv
 
 ## Discovery
 
-!!! warning "Legacy provider"
-    The v1.0.1 YC adapter uses an undocumented endpoint. Do not use it without explicit authorisation. Prefer the supported Brave Search API or verified manual seeds.
+!!! note "Upgrading from v1.0.0 or v1.0.1"
+    The legacy Y Combinator discovery adapter has been removed. Replace the entire `discovery` object with the Brave configuration below (or omit the object to use the default). Keep your existing campaign state and contact history when the profile, target and message are unchanged. Former directory-specific filters (such as company size, hiring status and structured location) are not equivalent to Brave search. Adapt your queries and required evidence criteria where necessary. If this changes the campaign fingerprint, create a new state only after exporting and importing prior contact history. Refresh source evidence and review/approve unsent drafts again before enabling delivery.
 
 For web discovery with the supported Brave Search API:
 
@@ -29,7 +29,7 @@ For web discovery with the supported Brave Search API:
 }
 ```
 
-Set `BRAVE_SEARCH_API_KEY` and use relevant locations in the target queries and criteria. The legacy YC-specific location and hiring filters do not apply to Brave Search. Company directory metadata does not establish a staffed office, contact or qualifying role.
+Set `BRAVE_SEARCH_API_KEY` and use relevant locations in the target queries and criteria. Search results do not establish a staffed office, contact or qualifying role.
 
 Explicit seeds bypass search:
 
@@ -37,7 +37,7 @@ Explicit seeds bypass search:
 scoutreachflow run --seeds examples/seeds.json
 ```
 
-Use your own verified company seeds for real research; the example is illustrative. Discovery providers do not fall back automatically.
+Provide a JSON array of objects containing `domain` and optional `name`. Use your own verified company seeds for real research; the example is illustrative. Explicit seeds do not require a Brave Search key, but live model requests still require the configured model credentials. Search does not fall back automatically.
 
 ## Research
 

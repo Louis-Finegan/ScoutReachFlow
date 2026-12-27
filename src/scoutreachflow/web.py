@@ -13,12 +13,12 @@ from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
-from .core import WorkflowError, digest, domain, one_line, positive_int, stamp
+from .core import WorkflowError, digest, domain, stamp
 from . import __version__
 
 USER_AGENT = f"ScoutReachFlow/{__version__}"
 MAX_BYTES = 500000
-FETCH_POLICY_VERSION = "public-https-robots-v2"
+FETCH_POLICY_VERSION = "public-https-robots-v3"
 
 
 class FetchError(WorkflowError):
@@ -226,92 +226,8 @@ class BraveSearch:
         return [{"url": row["url"], "title": row.get("title", "")} for row in data.get("web", {}).get("results", [])]
 
 
-class YCombinatorSearch:
-    """Key-free discovery from YC's public directory, never contact evidence."""
-    endpoint = "https://api.ycombinator.com/v0.1/companies"
-
-    def __init__(self, settings=None):
-        settings = settings or {}
-        self.max_pages = settings.get("max_pages_per_query", 2)
-        self.status = settings.get("status", "Active")
-        self.locations = [term.strip().casefold() for term in settings.get("locations", [])]
-        self.max_team_size = settings.get("max_team_size")
-        self.hiring_only = settings.get("hiring_only", False)
-        self.result_limit = 250
-        self.identity = "yc-directory-v0.1:" + digest([
-            self.max_pages, self.status, self.locations, self.max_team_size, self.hiring_only])
-
-    def candidate(self, row):
-        if not isinstance(row, dict) or row.get("status") != self.status:
-            return None
-        if self.max_team_size is not None:
-            size = row.get("teamSize")
-            # Zero and missing sizes are unknown, not proof of a small team.
-            if type(size) is not int or not 1 <= size <= self.max_team_size:
-                return None
-        if self.locations:
-            places = [place.casefold() for key in ("locations", "regions")
-                      for place in (row.get(key) if isinstance(row.get(key), list) else [])
-                      if isinstance(place, str)]
-            if not any(term in place for term in self.locations for place in places):
-                return None
-        if self.hiring_only and (not isinstance(row.get("badges"), list) or "isHiring" not in row["badges"]):
-            return None
-        website = row.get("website")
-        if not isinstance(website, str) or not website.strip():
-            return None
-        try:
-            parsed = urlsplit(website.strip())
-            if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
-                return None
-            if parsed.port not in (None, 80 if parsed.scheme == "http" else 443):
-                return None
-            # YC often lists http:// URLs. Use only their hostname; retrieval still requires HTTPS.
-            host = domain("https://" + parsed.hostname)
-        except (WorkflowError, ValueError, UnicodeError):
-            return None
-        try:
-            name = one_line(row.get("name"), "YC company name")
-        except WorkflowError:
-            name = host
-        slug = row.get("slug", "")
-        directory_url = "https://www.ycombinator.com/companies"
-        if isinstance(slug, str) and slug and all(c in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in slug):
-            directory_url += "/" + slug
-        return {"url": f"https://{host}/", "title": name, "company_name": name,
-                "discovery": {"provider": "yc", "url": directory_url, "checked_at": stamp()}}
-
-    def search(self, query, count=10):
-        positive_int(count, "YC result limit", 250)
-        results, seen = [], set()
-        for page in range(1, self.max_pages + 1):
-            data = api_json(self.endpoint + "?" + urlencode({"q": query, "status": self.status, "page": page}),
-                            headers={"User-Agent": USER_AGENT})
-            if not isinstance(data, dict) or not isinstance(data.get("companies"), list):
-                raise WorkflowError("YC returned an invalid directory response.")
-            total = data.get("totalPages")
-            if type(data.get("page")) is not int or data["page"] != page or type(total) is not int or total < 0:
-                raise WorkflowError("YC returned invalid directory pagination.")
-            rows = data["companies"]
-            if len(rows) > 100 or (rows and total < page):
-                raise WorkflowError("YC returned inconsistent directory pagination.")
-            for row in rows:
-                candidate = self.candidate(row)
-                if candidate and candidate["url"] not in seen:
-                    seen.add(candidate["url"])
-                    results.append(candidate)
-                    if len(results) >= count:
-                        return results
-            # Never follow a server-supplied nextPage URL; rebuild the fixed endpoint instead.
-            if not rows or page >= total:
-                break
-        return results
-
-
 def create_discovery(config):
     settings = config.get("discovery", {"provider": "brave"})
-    if settings["provider"] == "yc":
-        return YCombinatorSearch(settings)
-    if settings["provider"] == "brave":
-        return BraveSearch()
-    raise WorkflowError("discovery.provider must be yc or brave.")
+    if settings != {"provider": "brave"}:
+        raise WorkflowError('Use discovery {"provider":"brave"} or supply manual seeds after updating legacy configuration.')
+    return BraveSearch()

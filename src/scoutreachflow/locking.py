@@ -4,13 +4,13 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .core import WorkflowError
+from .privacy import private_open
 
 
 @contextmanager
 def coordinator_lock(path):
     path = Path(str(path) + ".lock")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a+b") as handle:
+    with private_open(path, "a+b") as handle:
         if handle.tell() == 0:
             handle.write(b"0")
             handle.flush()
