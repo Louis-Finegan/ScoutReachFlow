@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 
-from .core import WorkflowError, canonical, digest, domain, email_address, one_line, parse_time, now
+from .core import published_addresses, WorkflowError, canonical, digest, domain, email_address, one_line, parse_time, now
 from .web import api_json
 
 
@@ -210,7 +210,7 @@ def validate_assessment(result, host, sources, criteria, max_age_hours):
     if not isinstance(contact, dict) or set(contact) != {"name", "email", "source_id", "quote"}:
         raise WorkflowError("Invalid contact packet.")
     address = email_address(contact["email"]) if contact["email"] else ""
-    if not address or not evidence(contact) or address not in contact["quote"].lower():
+    if not address or not evidence(contact) or address not in published_addresses(contact["quote"]) or address not in published_addresses(by_id[contact["source_id"]]["text"]):
         raise WorkflowError("No cited, published company contact was verified.")
     if domain(address.rsplit("@", 1)[1]) != host:
         raise WorkflowError("Contact email must match the verified company domain.")

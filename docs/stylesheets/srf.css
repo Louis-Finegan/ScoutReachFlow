@@ -1,0 +1,86 @@
+/* ScoutReachFlow brand palette: navy wordmark, blue compass, gold route. */
+:root {
+  --srf-navy: #162942;
+  --srf-blue: #244c87;
+  --srf-blue-light: #416daa;
+  --srf-gold: #e3a23a;
+  --srf-gold-tint: #fff5e3;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--srf-blue);
+  --md-primary-fg-color--dark: var(--srf-navy);
+  --md-primary-fg-color--light: var(--srf-blue-light);
+  --md-typeset-a-color: var(--srf-blue);
+  /* Text hover uses blue; gold is reserved for fills and accents. */
+  --md-accent-fg-color: var(--srf-blue-light);
+  --md-accent-fg-color--transparent: #416daa1a;
+}
+
+.md-header {
+  border-bottom: .15rem solid var(--srf-gold);
+}
+
+.srf-version {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border: 1px solid var(--srf-gold);
+  border-radius: .25rem;
+  color: var(--srf-navy);
+  background: var(--srf-gold-tint);
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.md-typeset .md-button {
+  margin-bottom: .35rem;
+}
+
+.md-typeset .md-button--primary {
+  color: var(--srf-navy);
+  background: var(--srf-gold);
+  border-color: var(--srf-gold);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus-visible {
+  color: #fff;
+  background: var(--srf-blue);
+  border-color: var(--srf-blue);
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--srf-blue-light);
+}
+
+.md-typeset img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keep the full logotype responsive and expose the page heading to assistive technology. */
+.md-typeset .srf-wordmark {
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  margin: 0 0 .75rem;
+}
+.md-typeset .srf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The blue compass needs a light surface against the blue navigation. */
+.md-header__button.md-logo img,
+.md-nav__button.md-logo img {
+  background: #fff;
+  border-radius: .2rem;
+  padding: .08rem;
+}

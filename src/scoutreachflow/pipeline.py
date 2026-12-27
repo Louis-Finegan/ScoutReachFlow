@@ -4,16 +4,16 @@ from __future__ import annotations
 import copy
 import html
 import json
-import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import timedelta
 from pathlib import Path
 
+from .privacy import private_directory, private_text, private_bytes
 from .agents import AgentRunner, BudgetExceeded, reconcile, render_initial, validate_assessment
 from .attachments import attachment_manifest, load_attachments
-from .core import WorkflowError, digest, domain, now, parse_time, profile_hash, stamp
+from .core import published_addresses, WorkflowError, digest, domain, now, parse_time, profile_hash, stamp
 from .mail import build_message
-from .web import FETCH_POLICY_VERSION, BraveSearch, CompanyFetcher, create_discovery
+from .web import FETCH_POLICY_VERSION, CompanyFetcher, create_discovery
 
 
 def discover(config, store, search=None):
@@ -129,8 +129,9 @@ def run_research(config, store, provider, candidates=None, refresh=False, fetche
         decision, reason = "hold", "No first-party source was retrieved."
         try:
             if record["sources"]:
-                addresses = re.findall(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@" + re.escape(host) + r"\b",
-                                       " ".join(s["text"] for s in record["sources"]), flags=re.I)
+                addresses = {address for source in record["sources"]
+                             for address in published_addresses(source["text"])
+                             if domain(address.rsplit("@", 1)[1]) == host}
                 if not addresses:
                     raise WorkflowError("No published company-domain address found; no model call was needed.")
                 research = validate_assessment(runner.assess(host, record["sources"]), host,
@@ -151,6 +152,9 @@ def run_research(config, store, provider, candidates=None, refresh=False, fetche
         except WorkflowError as exc:
             decision, reason = "hold", str(exc)
             record["error_type"] = type(exc).__name__
+        if decision == "ready" and (store.suppression(host, record["research"]["contact"]["email"]) or
+                                    store.has_initial_recipient(record["research"]["contact"]["email"], host)):
+            decision, reason = "hold", "Recipient already reserved or suppressed."
         record["reason"] = reason
         name = record["research"]["company_name"] if record["research"] else candidate["name"]
         with store.transaction():
@@ -178,7 +182,7 @@ def run_research(config, store, provider, candidates=None, refresh=False, fetche
 
 def export_report(config, store, directory):
     directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
+    private_directory(directory)
     messages = [dict(row) for row in store.db.execute("SELECT * FROM messages ORDER BY created_at,id")]
     companies = [dict(row) for row in store.db.execute("SELECT * FROM companies ORDER BY domain")]
     incoming = [dict(row) for row in store.db.execute("SELECT * FROM incoming ORDER BY received_at")]
@@ -186,7 +190,7 @@ def export_report(config, store, directory):
     audit = [dict(row) for row in store.db.execute("SELECT * FROM audit ORDER BY id")]
     data = {"exported_at": stamp(), "companies": companies, "messages": messages,
             "incoming": incoming, "attempts": attempts, "audit": audit}
-    (directory / "report.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    private_text(directory / "report.json", json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     def safe(value):
         return html.escape(str(value)).replace("|", "\\|").replace("\n", " ")
     lines = ["# Outreach review", "", "Generated " + stamp(), "",
@@ -208,13 +212,15 @@ def export_report(config, store, directory):
             lines.append(f"- {safe(item['filename'])}: {item['size_bytes']} bytes; SHA-256 `{item['sha256']}`")
         preview = directory / (row["id"] + ".eml")
         try:
-            preview.write_bytes(build_message(config, row).as_bytes())
+            private_bytes(preview, build_message(config, row).as_bytes())
         except WorkflowError as exc:
-            preview.unlink(missing_ok=True)
+            # Do not touch unexpected links or unrelated filesystem objects.
+            if not preview.is_symlink() and preview.is_file() and preview.stat().st_nlink == 1:
+                preview.unlink()
             lines += ["", "Email preview unavailable: " + safe(str(exc))]
     lines += ["", "## Inbox review queue", "", "| Event | Category | Sender | Subject |", "|---|---|---|---|"]
     lines.extend(f"| {safe(e['id'])} | {safe(e['category'])} | {safe(e['sender'])} | {safe(e['subject'])} |" for e in incoming)
-    (directory / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    private_text(directory / "report.md", "\n".join(lines) + "\n")
     return str(directory / "report.md")
 
 

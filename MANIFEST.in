@@ -1,6 +1,7 @@
 include README.md CHANGELOG.md RELEASE_NOTES.md VALIDATION.md
-include CONTRIBUTING.md SECURITY.md LICENSE .env.example
-recursive-include docs *.md *.jpg
+include CONTRIBUTING.md SECURITY.md PRIVACY.md LICENSE .env.example
+include mkdocs.yml requirements-docs.txt
+recursive-include docs *.md *.jpg *.svg *.css
 recursive-exclude docs/diagrams *.tex
 recursive-include examples *.json *.csv *.example
 recursive-include tests *.py

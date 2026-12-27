@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from datetime import timedelta
 from pathlib import Path
 
+from .privacy import private_state
 from .attachments import prepare_attachments
 from .core import WorkflowError, canonical, digest, now, parse_time, stamp, profile_hash
 
@@ -14,7 +15,7 @@ from .core import WorkflowError, canonical, digest, now, parse_time, stamp, prof
 class Store:
     def __init__(self, path: str | Path, config: dict):
         path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
+        private_state(path)
         self.db = sqlite3.connect(path, timeout=15, isolation_level=None)
         try:
             self._initialize(config)
@@ -26,6 +27,7 @@ class Store:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA foreign_keys=ON")
+        self.db.execute("PRAGMA secure_delete=ON")
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS cache(key TEXT PRIMARY KEY, payload TEXT NOT NULL, expires TEXT NOT NULL);
@@ -99,6 +101,15 @@ class Store:
         self.db.execute("INSERT OR REPLACE INTO cache VALUES (?,?,?)", (
             key, canonical(payload), stamp(now() + timedelta(hours=hours))))
 
+    def cleanup_cache(self, apply=False):
+        cutoff = stamp()
+        with self.transaction():
+            count = self.db.execute("SELECT COUNT(*) FROM cache WHERE expires <= ?", (cutoff,)).fetchone()[0]
+            if apply:
+                self.db.execute("DELETE FROM cache WHERE expires <= ?", (cutoff,))
+                self.audit("expired_cache_cleanup", {"deleted": count})
+        return {"dry_run": not apply, "expired_cache_rows": count, "deleted": count if apply else 0}
+
     def suppression(self, host, email=""):
         row = self.db.execute("SELECT reason FROM suppressions WHERE key IN (?,?)", (host, email)).fetchone()
         return row[0] if row else None
@@ -117,6 +128,9 @@ class Store:
     def record_company(self, host, name, decision, record, when=None):
         self.db.execute("INSERT OR REPLACE INTO companies VALUES (?,?,?,?,?)", (
             host, name, decision, canonical(record), stamp(when)))
+
+    def has_initial_recipient(self, recipient, host):
+        return self.db.execute("SELECT 1 FROM messages WHERE kind='initial' AND recipient=? AND domain!=?", (recipient, host)).fetchone() is not None
 
     def has_initial(self, host):
         return self.db.execute("SELECT 1 FROM messages WHERE domain=? AND kind='initial'", (host,)).fetchone() is not None

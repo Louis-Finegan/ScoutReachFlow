@@ -66,6 +66,17 @@ def email_address(value: str) -> str:
     return local.lower() + "@" + host.lower().rstrip(".").encode("idna").decode("ascii")
 
 
+def published_addresses(text: str) -> set[str]:
+    """Parse complete email tokens, never match a substring of another address."""
+    addresses = set()
+    for match in re.finditer(r"(?<![A-Za-z0-9.!#$%&'*+/=?^_`{|}~@-])[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+(?![A-Za-z0-9.!#$%&'*+/=?^_`{|}~@-])", text):
+        try:
+            addresses.add(email_address(match.group().rstrip(".")))
+        except WorkflowError:
+            continue
+    return addresses
+
+
 def one_line(value: str, label: str, limit: int = 300) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > limit or any(ord(c) < 32 for c in value):
         raise WorkflowError(f"Invalid {label}; use a short single line.")
@@ -119,23 +130,10 @@ def validate_config(c: dict):
         t[key] = [domain(item) for item in t.get(key, [])]
     if "discovery" in c:
         discovery = c["discovery"]
-        if not isinstance(discovery, dict) or discovery.get("provider") not in ("yc", "brave"):
-            raise WorkflowError("discovery.provider must be yc or brave.")
-        allowed = {"provider", "max_pages_per_query", "status", "locations", "max_team_size", "hiring_only"}
-        if set(discovery) - allowed:
-            raise WorkflowError("Unknown discovery setting; compare docs/configuration.md.")
-        positive_int(discovery.get("max_pages_per_query", 2), "discovery.max_pages_per_query", 10)
-        if discovery.get("status", "Active") not in ("Active", "Inactive", "Acquired", "Public"):
-            raise WorkflowError("Use a YC status: Active, Inactive, Acquired or Public.")
-        locations = discovery.get("locations", [])
-        if not isinstance(locations, list) or len(locations) > 20:
-            raise WorkflowError("discovery.locations must be a list of at most 20 location terms.")
-        for location in locations:
-            one_line(location, "discovery location", 100)
-        if discovery.get("max_team_size") is not None:
-            positive_int(discovery["max_team_size"], "discovery.max_team_size")
-        if type(discovery.get("hiring_only", False)) is not bool:
-            raise WorkflowError("discovery.hiring_only must be true or false.")
+        if isinstance(discovery, dict) and discovery.get("provider") == "yc":
+            raise WorkflowError('Legacy directory discovery was removed. Replace discovery with {"provider":"brave"}; existing state remains compatible. Use --seeds for manual discovery.')
+        if not isinstance(discovery, dict) or discovery != {"provider": "brave"}:
+            raise WorkflowError('Use discovery {"provider":"brave"} or omit discovery.')
     one_line(m["subject"], "subject template", 150)
     if set(re.findall(r"\{([^{}]+)\}", m["subject"])) - {"company", "goal"}:
         raise WorkflowError("Subject templates support only {company} and {goal}.")

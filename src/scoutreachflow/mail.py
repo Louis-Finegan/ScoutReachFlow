@@ -102,6 +102,8 @@ def reserve_send(store, config, identifier, when=None, attachments=None):
             return None, "Import prior outreach and confirm history coverage first."
         if not in_send_window(config, when):
             return None, "Outside the configured local sending window."
+        if row["kind"] == "initial" and store.has_initial_recipient(row["recipient"], row["domain"]):
+            return None, "Recipient already reserved by another company."
         if store.suppression(row["domain"], row["recipient"]):
             return None, "Recipient or company is suppressed."
         if d["require_inbox_sync"]:

@@ -11,19 +11,12 @@
     "signature": "Alex Morgan\nPortfolio: https://example.net/alex"
   },
   "discovery": {
-    "provider": "yc",
-    "max_pages_per_query": 2,
-    "status": "Active",
-    "locations": [
-      "Boston"
-    ],
-    "max_team_size": 200,
-    "hiring_only": false
+    "provider": "brave"
   },
   "target": {
     "queries": [
-      "forecasting",
-      "demand planning"
+      "Boston forecasting analytics companies careers",
+      "Boston demand planning software companies careers"
     ],
     "criteria": [
       {

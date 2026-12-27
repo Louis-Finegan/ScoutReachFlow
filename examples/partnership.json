@@ -11,17 +11,12 @@
     "signature": "Casey Patel\nResearch Studio\nhttps://example.org/studio"
   },
   "discovery": {
-    "provider": "yc",
-    "max_pages_per_query": 2,
-    "status": "Active",
-    "locations": [],
-    "max_team_size": 200,
-    "hiring_only": false
+    "provider": "brave"
   },
   "target": {
     "queries": [
-      "energy forecasting",
-      "grid analytics"
+      "energy forecasting software companies research partnerships",
+      "grid analytics companies pilot research collaborations"
     ],
     "criteria": [
       {

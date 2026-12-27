@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.2
+
+### Changed
+
+- Use the supported Brave Search API for web discovery; remove the legacy Y Combinator adapter. Explicit company seeds remain available without a search key.
+- Improve published-contact verification and local state handling.
+- Add an expired-cache cleanup command with preview by default, preserving outreach history and suppression records.
+- Add the documentation website, project branding and privacy guidance.
+
+### Upgrade
+
+Replace the legacy discovery configuration with the Brave Search configuration documented in [the configuration guide](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/docs/configuration.md), or supply verified manual company seeds. Preserve the existing campaign history. Refresh unsent drafts and review new evidence before enabling delivery. Email delivery remains disabled by default; manual approval remains the default delivery mode.
+
 ## 1.0.1
 
 ### Fixed

@@ -1,6 +1,6 @@
 # Configuration
 
-Running `scoutreachflow init` creates a JSON configuration. Complete examples are in [career.json](../examples/career.json) and [partnership.json](../examples/partnership.json).
+Running `scoutreachflow init` creates a JSON configuration. Complete examples are in [career.json](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/examples/career.json) and [partnership.json](https://github.com/Louis-Finegan/ScoutReachFlow/blob/main/examples/partnership.json).
 
 ## Profile and target
 
@@ -18,28 +18,26 @@ All criteria are mandatory. A company can be suitable for an enquiry without adv
 
 ## Discovery
 
+!!! note "Upgrading from v1.0.0 or v1.0.1"
+    The legacy Y Combinator discovery adapter has been removed. Replace the entire `discovery` object with the Brave configuration below (or omit the object to use the default). Keep your existing campaign state and contact history when the profile, target and message are unchanged. Former directory-specific filters (such as company size, hiring status and structured location) are not equivalent to Brave search. Adapt your queries and required evidence criteria where necessary. If this changes the campaign fingerprint, create a new state only after exporting and importing prior contact history. Refresh source evidence and review/approve unsent drafts again before enabling delivery.
+
+For web discovery with the supported Brave Search API:
+
 ```json
 "discovery": {
-  "provider": "yc",
-  "max_pages_per_query": 2,
-  "status": "Active",
-  "locations": ["Boston", "New York", "San Francisco"],
-  "max_team_size": 200,
-  "hiring_only": false
+  "provider": "brave"
 }
 ```
 
-The location list matches **any** term in YC location or region metadata, case-insensitively. An empty list disables this filter. Update any location-specific criterion to match your target cities. Team-size filtering excludes unknown or zero sizes when a limit is set. The hiring badge is not proof of a qualifying vacancy.
+Set `BRAVE_SEARCH_API_KEY` and use relevant locations in the target queries and criteria. Search results do not establish a staffed office, contact or qualifying role.
 
-YC searches a bounded set of the first 1–10 pages per query. Repeated runs revisit that window, skipping prior contacts; they do not automatically advance pages. Results are cached for six hours. YC directory metadata is used for discovery, not evidence of an office, contact or role. The public endpoint is not a documented supported developer API.
-
-Use `"provider": "brave"` with `BRAVE_SEARCH_API_KEY` for broader web discovery; YC-specific filters do not apply. Explicit seeds bypass search:
+Explicit seeds bypass search:
 
 ```bash
 scoutreachflow run --seeds examples/seeds.json
 ```
 
-Use your own verified company seeds for real research; the example is illustrative. Discovery providers do not fall back automatically.
+Provide a JSON array of objects containing `domain` and optional `name`. Use your own verified company seeds for real research; the example is illustrative. Explicit seeds do not require a Brave Search key, but live model requests still require the configured model credentials. Search does not fall back automatically.
 
 ## Research
 

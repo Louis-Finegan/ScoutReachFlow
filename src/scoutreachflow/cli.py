@@ -10,6 +10,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from . import __version__
+from .privacy import private_directory, private_open, private_text
 from .agents import create_provider
 from .core import WorkflowError, digest, domain, email_address, load_config, stamp
 from .locking import coordinator_lock
@@ -29,14 +30,14 @@ def emit(value):
 
 def demo(directory):
     directory = Path(directory)
-    directory.mkdir(parents=True, exist_ok=True)
+    private_directory(directory)
     config = packaged_json("career.json")
     config_path = directory / "config.json"
     if config_path.exists():
         # A second run reuses identical config and persistent state.
         config = load_config(config_path)
     else:
-        config_path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+        private_text(config_path, json.dumps(config, indent=2) + "\n")
     fixtures = packaged_json("demo.json")
     bundles = {}
     for host, fixture in fixtures["companies"].items():
@@ -68,7 +69,7 @@ def parser():
     sample.add_argument("--directory", default="demo-run")
     for name in ("run", "cycle"):
         cmd = sub.add_parser(name, help="Research and draft" + ("; optionally sync and send." if name == "cycle" else "."))
-        cmd.add_argument("--seeds", help="JSON array of {domain, name?}; otherwise use configured YC or Brave discovery.")
+        cmd.add_argument("--seeds", help="JSON array of {domain, name?}; otherwise use configured Brave discovery.")
         cmd.add_argument("--refresh", action="store_true", help="Refresh sources and regenerate unsent drafts; revokes approvals.")
         if name == "cycle":
             cmd.add_argument("--live", action="store_true", help="Also sync the inbox and dispatch allowed messages.")
@@ -102,6 +103,8 @@ def parser():
     resolve.add_argument("--note", required=True)
     report = sub.add_parser("export", help="Write a private Markdown/JSON review report and .eml previews.")
     report.add_argument("--directory")
+    cleanup = sub.add_parser("cache-cleanup", help="Preview expired cache rows; use --apply to delete only expired cache rows.")
+    cleanup.add_argument("--apply", action="store_true")
     sub.add_parser("status", help="Show state counts and pending work.")
     return p
 
@@ -169,8 +172,7 @@ def execute(args, config, store):
         return {"imported": len(imported)}
     if command == "history-export":
         path = Path(args.file)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("w", encoding="utf-8", newline="") as handle:
+        with private_open(path, "w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=["domain", "email", "status"])
             writer.writeheader()
             for row in store.db.execute("SELECT domain,recipient,status FROM messages WHERE kind='initial'"):
@@ -200,6 +202,8 @@ def execute(args, config, store):
         return {"resolved": args.id, "delivered": args.delivered == "yes"}
     if command == "export":
         return {"report": export_report(config, store, args.directory or Path(args.config).parent / "reports")}
+    if command == "cache-cleanup":
+        return store.cleanup_cache(args.apply)
     if command == "status":
         return {"messages": {row[0]: row[1] for row in store.db.execute("SELECT status,COUNT(*) FROM messages GROUP BY status")},
                 "companies": {row[0]: row[1] for row in store.db.execute("SELECT decision,COUNT(*) FROM companies GROUP BY decision")},
@@ -213,13 +217,13 @@ def main(argv=None):
     try:
         if args.command == "init":
             directory = Path(args.directory)
-            directory.mkdir(parents=True, exist_ok=True)
+            private_directory(directory)
             target = directory / "config.json"
             if target.exists():
                 raise WorkflowError("A configuration already exists there; choose a different directory.")
-            target.write_text(json.dumps(packaged_json(args.example + ".json"), indent=2) + "\n", encoding="utf-8")
-            (directory / "attachments").mkdir(exist_ok=True)
-            (directory / ".gitignore").write_text("*\n!.gitignore\n", encoding="utf-8")
+            private_text(target, json.dumps(packaged_json(args.example + ".json"), indent=2) + "\n")
+            private_directory(directory / "attachments")
+            private_text(directory / ".gitignore", "*\n!.gitignore\n")
             emit({"config": str(target), "next": "Edit the fictional profile, criteria and queries before live research."})
             return 0
         if args.command == "demo":
