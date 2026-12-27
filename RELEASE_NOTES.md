@@ -21,7 +21,7 @@ Follow the [README](README.md) and [setup guide](docs/setup.md).
 
 ## Validation
 
-The 129 offline tests passed locally on Linux with Python 3.12 and 3.13. The installed offline demo and strict documentation build also passed. Cross-platform CI remains pending. See [validation](VALIDATION.md) and [PR #2](https://github.com/Louis-Finegan/ScoutReachFlow/pull/2). Live model and mail integrations require separate validation.
+The 129 offline tests passed locally on Linux with Python 3.12 and 3.13. The installed offline demo and strict documentation build also passed. All nine cross-platform CI jobs passed for the v1.0.2 code changes. The test suite changed from 135 to 129 tests: 20 previous discovery tests were removed, seven supported-discovery tests replaced them and seven safety regression tests were added. See [validation](VALIDATION.md) and [PR #2](https://github.com/Louis-Finegan/ScoutReachFlow/pull/2) for the breakdown and latest CI checks. Live model and mail integrations require separate validation.
 
 ## Known limitations
 
